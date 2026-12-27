@@ -8,7 +8,7 @@
 <symbol id="video" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
 <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/></symbol>
 <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></symbol>
-<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5m-5 0a8 8 0 0 0 15 3M5 8a8 8 0 0 1 15 3"/></symbol>
+<symbol id="reload" viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5m-5 0a8 8 0 0 0 15 3M5 8a8 8 0 0 1 15 3"/></symbol>
 </defs></svg>
 <header><nav>
 <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#225df0"/><path d="M8 13V9h5m10 0h5v4M8 23v4h5m10 0h5v-4M7 18h6l3-6 4 12 3-6h6" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round"/></svg>DriverLab <span>Cloud</span></div>
@@ -20,10 +20,26 @@
 <form><input type="password" id="key" autocomplete="current-password" aria-label="Ключ доступа" required><button>Войти</button></form>
 <p id="loginMessage" role="alert"></p></section>
 <div id="space" hidden>
-<h1>Анализ видеозаписи</h1>
-<p class="intro">Загрузите видео с лицом водителя, чтобы увидеть события на временной шкале.</p>
+<h1>Анализ видео водителя</h1>
+<p class="intro">Загрузите запись, чтобы увидеть события на временной шкале</p>
 <div class="top">
-<section id="drop">
+<aside aria-labelledby="calibration">
+<svg class="face" viewBox="0 0 128 112" fill="none" aria-hidden="true">
+  <path fill="#dce6f6" d="M4 112Q6 96 48 88h32q42 8 44 24"/>
+  <path fill="#c2cfe2" d="M48 76h32v15q-16 20-32 0Z"/>
+  <path fill="#e1e9f5" stroke="#667995" stroke-width="1.5" d="M32 46Q29 9 64 9t32 37q7-3 4 9t-7 9Q85 91 64 91T35 64q-4 3-7-9t4-9Z"/>
+  <path fill="#36465c" d="M33 53Q17 5 64 5q43 0 31 48l-6-21q-23 3-41-8-12 9-15 29"/>
+  <g stroke="#36465c" stroke-width="2" stroke-linecap="round">
+    <path d="M41 43q7-4 15-1m16 0q8-3 15 1M63 51l-3 11 6 1M56 73q8 2 16 0"/>
+    <path fill="white" d="M40 51q8-9 17 0-9 8-17 0Zm31 0q8-9 17 0-9 8-17 0Z"/>
+  </g>
+  <g fill="#202c40"><circle cx="49" cy="51" r="3.5"/><circle cx="79" cy="51" r="3.5"/></g>
+  <path stroke="#1958df" stroke-width="3" d="M14 24V8h16m68 0h16v16M14 76v16h16m68 0h16V76"/>
+</svg>
+<div><h2 id="calibration">Первые 2 секунды</h2>
+<p>В кадре должно быть одно лицо. Водитель смотрит прямо, глаза открыты</p></div>
+</aside>
+<section id="drop" aria-describedby="size calibration">
 <input type="file" id="file" hidden accept=".mp4,.mov,.webm,.mkv,.avi">
 <svg class="uploadIcon"><use href="#up"/></svg>
 <h2 id="filename">Перетащите видео сюда</h2>
@@ -31,30 +47,14 @@
 <progress hidden id="transfer" max="100"></progress>
 <div class="actions"><button id="choose">Выбрать видео</button><button id="submit" hidden>Запустить анализ</button></div>
 </section>
-<aside>
-<svg class="road" viewBox="0 0 340 128" fill="none" aria-hidden="true">
-<defs><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#385999"/><stop offset="1" stop-color="#102246"/></linearGradient></defs>
-<path d="M0 94 32 68 59 75 82 47 140 79 207 60 248 68 278 38 340 87M0 91h340M144 91 45 132m154-41 99 41M158 91l-40 41m64-41 38 41" stroke="#486194"/>
-<path d="M55 126 146 91h50l91 35" fill="#29497f"/>
-<path d="m84 122 68-31m104 31-68-31" stroke="#8ab5ff" stroke-width="2" stroke-dasharray="14 8"/>
-<path d="M103 32V15h20m94 0h20v17M103 88v17h20m94 0h20V88" stroke="#71e2ce" stroke-width="2"/>
-<path d="m123 61 14-24q33-6 66 0l14 24 7 11v22H116V72Z" fill="#b9d1ff" stroke="#e2ecff" stroke-width="2"/>
-<path d="m131 61 10-20q29-4 58 0l10 20Z" fill="url(#glass)"/>
-<path d="M120 94v5h14v-5m71 0v5h14v-5M125 74h24l5 8h-29zm90 0h-24l-5 8h29z" fill="#16305a" stroke="#152945" stroke-width="2"/>
-<path d="M125 77h19m52 0h19" stroke="#fafff9" stroke-width="3"/>
-<rect x="177" y="42" width="16" height="16" rx="3" stroke="#72ffe3"/>
-<path d="M171 50h28m-14-13v26" stroke="#72ffe3" opacity=".55"/>
-</svg>
-<h2>Перед загрузкой</h2>
-<p>В первые 2 секунды водитель должен смотреть прямо. Для калибровки в кадре должно быть видно одно лицо с открытыми глазами.</p>
-</aside></div>
+</div>
 <div class="bar"><h2>История анализа <span id="count"></span></h2>
-<button class="link" id="refresh"><svg><use href="#refresh"/></svg>Обновить</button></div>
+<button class="link" id="refresh"><svg><use href="#reload"/></svg>Обновить</button></div>
 <div id="message" role="alert" hidden></div>
 <section id="list"></section>
 <p class="foot">Исходное видео удаляется после обработки. В истории остаются результаты анализа.</p>
 </div></main>
-<dialog id="details"><div class="bar"><h2>Результат анализа</h2><button class="link" id="close" aria-label="Закрыть">✕</button></div>
+<dialog id="details"><div class="bar"><h2>Результат анализа</h2><button class="link" id="close" aria-label="Закрыть"><svg aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg></button></div>
 <div id="report"></div>
 <div class="actions"><button id="save">Скачать JSON</button><button class="link" id="print">Печать / PDF</button></div></dialog>
 </body></html>

@@ -113,7 +113,7 @@ function select(file){
   $('file').value='';
   $('filename').textContent=file?file.name:'Перетащите видео сюда';
   $('size').textContent=file?mb(file.size):'MP4, MOV, WebM, MKV, AVI · до 200 МБ и 5 минут';
-  $('choose').textContent=file?'Заменить':'Выбрать видео';
+  $('choose').textContent=file?'Заменить видео':'Выбрать видео';
   $('choose').classList.toggle('link',!!file);
   $('submit').hidden=!file;
 }
@@ -174,7 +174,7 @@ async function report(job){
   r.timeline.forEach((s,i)=>{
     const col=el('i');
     col.style.height=s.n?100*s.gaze/s.n+'%':'100%';
-    if(!s.n)col.style.background='#dde4f0';
+    if(!s.n)col.style.background='#d8dde5';
     col.title=i+' с · '+(s.n?percent(s.gaze,s.n):'нет измерений');
     chart.append(col);
   });
